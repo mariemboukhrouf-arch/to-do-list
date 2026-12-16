@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application To-Do List</title>
+    <link rel="stylesheet" href="tdl.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Navigation principale">
+            <a href="../index.html" class="lien-retour">← Retour à l'accueil</a>
+        </nav>
+        <h1>Ma Liste de Tâches</h1>
+        <p>Gérez vos tâches quotidiennes avec sauvegarde automatique</p>
+    </header>
+
+    <main>
+        <section class="carte-todo" aria-labelledby="titre-gestion">
+            <h2 id="titre-gestion" class="visuellement-cache">Gestion des tâches</h2>
+
+            <!-- Ajout d'une tâche (bouton ou touche Entrée via form) -->
+            <form id="form-ajout" class="zone-ajout">
+                <label for="champ-tache" class="visuellement-cache">Nouvelle tâche</label>
+                <input
+                    type="text"
+                    id="champ-tache"
+                    placeholder="Saisissez une nouvelle tâche..."
+                    autocomplete="off"
+                >
+                <button type="submit" class="btn-ajouter">Ajouter</button>
+            </form>
+            <p id="message-erreur" class="message-erreur" aria-live="polite"></p>
+
+            <!-- Compteur et filtres (Bonus) -->
+            <div class="barre-controles">
+                <p id="compteur-taches" class="compteur">0 tâche restante</p>
+
+                <div class="filtres" role="group" aria-label="Filtrer les tâches">
+                    <button type="button" class="btn-filtre actif" data-filtre="toutes">Toutes</button>
+                    <button type="button" class="btn-filtre" data-filtre="actives">Actives</button>
+                    <button type="button" class="btn-filtre" data-filtre="terminees">Terminées</button>
+                </div>
+            </div>
+
+            <!-- Liste dynamique des tâches -->
+            <ul id="liste-taches" class="liste-taches"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projet 3 — TP Programmation Web ESEN</p>
+    </footer>
+
+    <script src="tdl.js"></script>
+</body>
+</html>
